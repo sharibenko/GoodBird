@@ -276,7 +276,7 @@ export default function TurkeyShootPage() {
       {process.env.NEXT_PUBLIC_LOCAL_PREVIEW === "true" && <p role="status">Local test preview — scores stay in this browser. Live event data is unchanged.</p>}
       <header className="event-header">
         <div className="event-brand"><div><strong>Turkey Target Challenge 2026</strong><small>Live scoring desk</small></div></div>
-        <div className="header-actions"><Link href="/display" target="_blank">Open leaderboard ↗</Link></div>
+        <div className="header-actions"><Link href="/leaderboard/turkeyshoot/" target="_blank">Open leaderboard ↗</Link></div>
       </header>
       {(saveError || syncError) && <div className="sync-alert" role="alert"><strong>Google Sheets connection:</strong> {saveError || syncError}</div>}
       {scoringComplete && <div className="event-complete-alert" role="status"><strong>Scoring complete</strong><span>The final leaderboard is published. Scoring controls are locked.</span></div>}

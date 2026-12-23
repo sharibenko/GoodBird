@@ -49,14 +49,14 @@ Useful commands:
 
 ## Preview the event demo
 
-Open `/demo/` on the local site to see a fictional event using the same design as `/display/`.
+Open `/leaderboard/turkeyshoot/demo/` on the local site to see a fictional event using the same design as `/leaderboard/turkeyshoot/`.
 
 1. The demo opens with 11 example players (six MPO and five FPO pros listed by the PDGA), each with one scored throw, so every division is populated immediately.
 2. Every two seconds, another throw is recorded and the leaderboard recalculates rankings and divisions using the real scoring rules.
 3. After all six throws per player, final results stay visible for 12 seconds. A fresh simulated event then begins automatically.
 4. Use **Pause / Resume** to hold a moment, or **Restart** to return to the first event. Mobile division buttons work as on the real leaderboard.
 
-Demo data lives only in the page's memory. It never reads or writes the Google Sheet, listens to scoring-desk updates, or persists player data. Reloading restarts the demo. The `/demo/` route is included in the static export; after deployment, share the site's URL with `/demo/` appended (including the repository prefix for GitHub Pages).
+Demo data lives only in the page's memory. It never reads or writes the Google Sheet, listens to scoring-desk updates, or persists player data. Reloading restarts the demo. The `/leaderboard/turkeyshoot/demo/` route is included in the static export; after deployment, share the site's URL with `/leaderboard/turkeyshoot/demo/` appended (including the repository prefix for GitHub Pages).
 
 Player names were selected from https://www.pdga.com/world-rankings and https://www.pdga.com/news/18-holes-go-0. Their demo scores are invented and do not imply event registration.
 

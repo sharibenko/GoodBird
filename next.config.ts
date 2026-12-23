@@ -6,10 +6,12 @@ const isProjectPage =
   repositoryName.length > 0 &&
   !repositoryName.endsWith(".github.io");
 
+const basePath = isProjectPage ? `/${repositoryName}` : "";
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
-  basePath: isProjectPage ? `/${repositoryName}` : "",
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   images: { unoptimized: true },
 };
 

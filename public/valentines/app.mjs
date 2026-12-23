@@ -12,8 +12,8 @@ const initial = {revision:0, teams:local ? samples.map((name,i)=>({id:String(i),
 let state = initial, busy = false, editing = null;
 const labels = ["Hearts of Glory","The Hearty Bunch"];
 main.innerHTML = `
-<header><div class="top"><span>GOODBIRD.STORE <i>&amp;</i> BIRDIE BOGEY BROS.</span>
-<a href="${desk?"display/":"../"}" ${desk?'target="_blank" rel="noopener"':""}>${desk?"Leaderboard ↗":"Scoring desk →"}</a></div>
+<header><div class="top"><span>GOODBIRD.STORE <i>&amp;</i> BIRDIE BOGEY BABES</span>
+${desk?'<a href="display/" target="_blank" rel="noopener">Leaderboard ↗</a>':""}</div>
 <div class="hero"><span class="script">Valentine’s Day</span><h1>Best Shot Doubles</h1>
 <p>February 14, 2027 &nbsp; · &nbsp; Twin Creeks Disc Golf Course &nbsp; · &nbsp; Rogers, AR</p></div></header>
 <div class="bar"><h2>${desk?"Scoring desk":"Leaderboard"}</h2><span id="status"></span></div>

@@ -7,6 +7,7 @@ body:before{content:"";position:fixed;inset:0;background:linear-gradient(#2e0934
 main{width:min(1180px,92%);margin:auto;padding:24px 0 48px}
 .top,.bar,.search,dialog form>div{display:flex;justify-content:space-between;align-items:center;gap:14px}
 .top{font-size:13px;letter-spacing:.16em;font-weight:500}
+[data-view="board"] .top{justify-content:center;text-align:center;font-size:clamp(10px,3.3vw,16px)}
 .top i{color:var(--pink);font:italic 21px Georgia}
 a,button{font:500 15px Outfit,sans-serif;text-decoration:none;border:1px solid #ffcae54f;background:#32142fa8;color:white;border-radius:8px;padding:9px 15px;cursor:pointer;letter-spacing:normal}
 button:hover,a:hover{background:#723053}
@@ -60,7 +61,9 @@ dialog form>div{margin-top:20px}
   .division-tabs button{--accent:var(--pink);min-height:54px;padding:10px 4px;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:clamp(13px,3.7vw,17px);font-weight:600;color:#edd9ea}
   .division-tabs button+button{--accent:#e1bdff}
   .division-tabs span{color:var(--accent)}
-  .division-tabs button[aria-selected=true]{color:var(--accent);background:#552044;border-color:var(--accent)}
+  .division-tabs button[aria-selected=true]{color:#340d2f;background:#ffc5dc;border-color:#ff91bb}
+  .division-tabs button+button[aria-selected=true]{background:#e1bdff;border-color:#c68ef5}
+  .division-tabs button[aria-selected=true] span{color:inherit}
   .division-tabs button:focus-visible{outline-offset:-4px}
   .boards .panel{border-radius:0 0 14px 14px;padding-top:0}
   .boards h3{display:none}

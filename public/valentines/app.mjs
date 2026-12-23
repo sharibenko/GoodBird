@@ -27,6 +27,41 @@ ${desk?`<div class="desk"><section class="panel entry"><h3 id="form-title">Add a
 `<div class="boards" id="rows"></div><footer><h3>Prizes for both divisions</h3><div>${["Melting Pot dinner for 2 · $150","Movie night for 2 · $80","Kyya Chocolates gift card · $50","Onyx Coffee gift card · $30"].map((p,i)=>`<p><b>${["1st","2nd","3rd","Last"][i]} place</b>${p}</p>`).join("")}</div></footer>`}
 <dialog><form id="confirm"><h3 id="question"></h3><p id="detail"></p><label id="access">Event PIN<input id="pin" type="password" autocomplete="off"></label>
 <div><button type="button" id="back" autofocus>Cancel</button><button class="primary" id="accept">Save</button></div></form></dialog>`;
+let selectedDivision = 0;
+const mobile = window.matchMedia("(max-width: 760px)");
+function updateTabs(){
+  labels.forEach((_, i) => {
+    const tab = $("tab-"+i);
+    const panel = $("division-"+i);
+    tab.setAttribute("aria-selected", String(i === selectedDivision));
+    tab.tabIndex = i === selectedDivision ? 0 : -1;
+    panel.hidden = mobile.matches && i !== selectedDivision;
+    panel.setAttribute("role", mobile.matches ? "tabpanel" : "region");
+    panel.setAttribute("aria-labelledby", (mobile.matches ? "tab-" : "title-")+i);
+    panel.tabIndex = mobile.matches ? 0 : -1;
+  });
+}
+if(!desk){
+  const tabs = document.createElement("div");
+  tabs.className = "division-tabs";
+  tabs.setAttribute("role","tablist");
+  tabs.setAttribute("aria-label","Leaderboard divisions");
+  tabs.innerHTML = labels.map((label,i) =>
+    `<button id="tab-${i}" role="tab" aria-controls="division-${i}"><span aria-hidden="true">♥</span> ${label}</button>`
+  ).join("");
+  $("rows").before(tabs);
+  Array.from(tabs.children).forEach((tab,i) => {
+    tab.onclick = () => { selectedDivision = i; updateTabs(); };
+    tab.onkeydown = e => {
+      if(!["ArrowRight","ArrowLeft","Home","End"].includes(e.key)) return;
+      e.preventDefault();
+      selectedDivision = e.key === "Home" ? 0 : e.key === "End" ? 1 : 1-i;
+      updateTabs();
+      tabs.children[selectedDivision].focus();
+    };
+  });
+  mobile.addEventListener("change",updateTabs);
+}
 function render(){
   const groups = divisions(state.teams);
   $("status").textContent = (local?"Local preview · ":endpoint?"":"Setup pending · ")+groups.flat().length+" of "+state.teams.length+" scored";
@@ -38,9 +73,10 @@ function render(){
       <button data-remove="${esc(t.id)}" aria-label="Remove ${esc(t.name)}" title="Remove team">×</button></div>`).join("") || "<p>No teams to show.</p>";
     $("save").disabled=busy || (!local && !endpoint);
   }else{
-    $("rows").innerHTML = groups.map((g,i)=>`<section class="panel"><h3><span>♥</span> ${labels[i]}</h3>
+    $("rows").innerHTML = groups.map((g,i)=>`<section class="panel" id="division-${i}"><h3 id="title-${i}"><span>♥</span> ${labels[i]}</h3>
       <div class="line headings"><span>Rank</span><span>Team</span><span>Strokes</span></div>
       ${g.map(t=>`<div class="line"><b>${t.place}</b><strong>${esc(t.name)}</strong><b>${t.score}</b></div>`).join("") || "<p>Waiting for scores</p>"}</section>`).join("");
+    updateTabs();
   }
 }
 function edit(team){

@@ -54,4 +54,15 @@ dialog::backdrop{background:#140719b8}
 dialog form>div{margin-top:20px}
 #error:not(:empty){background:#4e1636;padding:14px;border-radius:8px}
 #error:empty,[hidden]{display:none}
+.division-tabs{display:none}
+@media(max-width:760px){
+  .division-tabs{display:grid;grid-template-columns:1fr 1fr;position:sticky;top:0;z-index:2;background:#2e102d;border-radius:14px 14px 0 0;overflow:hidden}
+  .division-tabs button{--accent:var(--pink);min-height:54px;padding:10px 4px;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:clamp(13px,3.7vw,17px);font-weight:600;color:#edd9ea}
+  .division-tabs button+button{--accent:#e1bdff}
+  .division-tabs span{color:var(--accent)}
+  .division-tabs button[aria-selected=true]{color:var(--accent);background:#552044;border-color:var(--accent)}
+  .division-tabs button:focus-visible{outline-offset:-4px}
+  .boards .panel{border-radius:0 0 14px 14px;padding-top:0}
+  .boards h3{display:none}
+}
 @media(max-width:760px){.boards,.desk{grid-template-columns:1fr}.panel,footer{padding:17px}.top{font-size:10px;letter-spacing:.09em}.top a{white-space:nowrap;font-size:13px;padding:8px}.hero{padding:28px 0 20px}.hero p{line-height:1.6}.bar h2,footer h3{font-size:15px}.bar span{text-align:right;font-size:13px!important}.team{gap:5px;font-size:15px}.team button{padding:6px 8px}.line{font-size:17px;grid-template-columns:38px 1fr 62px}.headings{font-size:11px}footer div{grid-template-columns:1fr 1fr}}

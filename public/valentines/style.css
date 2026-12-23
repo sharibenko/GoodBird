@@ -1,0 +1,57 @@
+@font-face{font-family:Outfit;src:url(outfit.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Vibes;src:url(script.woff2);font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--pink:#ff91bb;--aqua:#6df7ee;--line:#ffcae52b}
+body{margin:0;color:#fff6fb;background:#260e29;font:17px Outfit,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(#2e09346b,#380a2f55 38%,#230922a6),url(sunset.webp) center/cover;z-index:-1}
+main{width:min(1180px,92%);margin:auto;padding:24px 0 48px}
+.top,.bar,.search,dialog form>div{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.top{font-size:13px;letter-spacing:.16em;font-weight:500}
+.top i{color:var(--pink);font:italic 21px Georgia}
+a,button{font:500 15px Outfit,sans-serif;text-decoration:none;border:1px solid #ffcae54f;background:#32142fa8;color:white;border-radius:8px;padding:9px 15px;cursor:pointer;letter-spacing:normal}
+button:hover,a:hover{background:#723053}
+button:disabled{opacity:.55;cursor:wait}
+.hero{text-align:center;padding:25px 0 30px;text-shadow:0 3px 6px #23061e}
+.script{display:block;color:var(--pink);font:clamp(48px,6vw,86px)/1.06 Vibes,cursive}
+h1{font-size:clamp(26px,4.5vw,66px);font-weight:400;line-height:1.05;letter-spacing:.09em;text-transform:uppercase;margin:-5px 0 12px;color:#f8d3f3}
+.hero p{margin:0;font-size:clamp(14px,1.6vw,20px)}
+.bar{padding:15px 0;border-top:1px dashed #ffdeeb78}
+h2,footer h3{margin:0;font-size:19px;letter-spacing:.17em;text-transform:uppercase;color:var(--aqua);font-weight:600}
+#status{font-size:15px;text-shadow:0 1px 3px black}
+.desk,.boards{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.desk{grid-template-columns:minmax(290px,.75fr) 1.4fr}
+.panel,dialog,footer{background:linear-gradient(135deg,#391332f7,#230e2aea);border:1px solid #ffc5dc52;border-radius:16px;box-shadow:0 12px 36px #21062544;padding:24px;min-width:0}
+h3{font-size:26px;margin:0;color:var(--pink);font-weight:600}
+.entry label,dialog label{display:block;margin-top:20px}
+input{display:block;font:inherit;color:white;width:100%;background:#1e0a22bd;border:1px solid #efc2dc66;border-radius:8px;padding:12px;margin-top:7px;min-width:0}
+input::placeholder{color:#c0a5bb}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.entry p,.panel>p,dialog p{font-size:15px;color:#e6cce0;line-height:1.5}
+.primary{background:var(--pink);color:#340d2f;font-weight:700;border:0;padding:13px 20px}
+.primary:hover{background:#ffb9d1}
+.entry button{width:100%;margin-top:10px}
+.search input{width:52%;margin:0;padding:9px 12px;font-size:15px}
+.search{margin-bottom:16px}
+.team,.line{display:grid;align-items:center;gap:10px;border-top:1px solid var(--line);padding:12px 0}
+.team{grid-template-columns:1fr auto auto auto}
+strong,dialog p{overflow-wrap:anywhere}
+.team b,.line b:last-child{color:var(--aqua);font-variant-numeric:tabular-nums}
+.team button{padding:6px 12px}
+.team button[data-remove]{color:#ffacc7;background:transparent;font-size:20px;line-height:1;border:0}
+.boards h3{font-size:clamp(20px,2.3vw,32px);text-transform:uppercase;letter-spacing:.055em;font-weight:800}
+.boards .panel:nth-child(2) h3{color:#e1bdff}
+.line{grid-template-columns:50px 1fr 75px;font-size:20px}
+.line>:last-child{text-align:right}
+.line strong{font-weight:500}
+.line b:first-child{color:#f4bcda}
+.headings{font:500 12px Outfit;letter-spacing:.13em;text-transform:uppercase;color:#dfbdd6;border:0;padding-top:20px}
+footer{margin-top:20px;text-align:center}
+footer div{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+footer p{margin:16px 0 0;font-size:15px}
+footer b{display:block;color:var(--pink);margin-bottom:5px}
+dialog{width:min(420px,92%);color:white;background:#361331}
+dialog::backdrop{background:#140719b8}
+dialog form>div{margin-top:20px}
+#error:not(:empty){background:#4e1636;padding:14px;border-radius:8px}
+#error:empty,[hidden]{display:none}
+@media(max-width:760px){.boards,.desk{grid-template-columns:1fr}.panel,footer{padding:17px}.top{font-size:10px;letter-spacing:.09em}.top a{white-space:nowrap;font-size:13px;padding:8px}.hero{padding:28px 0 20px}.hero p{line-height:1.6}.bar h2,footer h3{font-size:15px}.bar span{text-align:right;font-size:13px!important}.team{gap:5px;font-size:15px}.team button{padding:6px 8px}.line{font-size:17px;grid-template-columns:38px 1fr 62px}.headings{font-size:11px}footer div{grid-template-columns:1fr 1fr}}

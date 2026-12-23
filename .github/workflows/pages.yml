@@ -28,6 +28,12 @@ jobs:
           cache: npm
       - uses: actions/configure-pages@v5
       - run: npm ci
+      - run: node --test tests/valentines.test.mjs
+      - name: Configure separate Valentine’s scoring endpoint
+        env:
+          VALENTINES_API_URL: ${{ vars.VALENTINES_API_URL }}
+          TURKEY_API_URL: ${{ vars.SHEETS_API_URL }}
+        run: node valentines/configure.mjs
       - run: npm run build
         env:
           NEXT_PUBLIC_SHEETS_API_URL: ${{ vars.SHEETS_API_URL }}
